@@ -129,21 +129,13 @@ if [ "${SERVER_ARTIFACT}" != "trino-server" ]; then
 fi
 
 TAG="${TAG_PREFIX}:${TRINO_VERSION}"
+ACCESS_TOKEN=${GHP_SECRET}
 
-for arch in "${ARCHITECTURES[@]}"; do
-    JDK_DOWNLOAD_LINK="$(temurin_download_uri "${TEMURIN_RELEASE}" "${arch}")"
-    echo "🫙  Building the image for $arch with JDK ${JDK_DOWNLOAD_LINK}"
-    docker build \
-        "${WORK_DIR}" \
-        --progress=plain \
-        --pull \
-        --build-arg ARCH="${arch}" \
-        --build-arg JDK_VERSION="${TEMURIN_RELEASE}" \
-        --build-arg JDK_DOWNLOAD_LINK="${JDK_DOWNLOAD_LINK}" \
-        --platform "linux/$arch" \
-        -f Dockerfile \
-        -t "${TAG}-$arch"
-done
+docker buildx build -f Dockerfile \
+       "${WORK_DIR}" \
+	   --build-arg ACCESS_TOKEN="${ACCESS_TOKEN}" \
+	   --platform linux/amd64,linux/arm64 \
+       -t ${TAG} --push
 
 echo "🧹 Cleaning up the build context directory"
 rm -r "${WORK_DIR}"
