@@ -2,7 +2,7 @@
 
 ARG BASE_REGISTRY=ghcr.io/raft-tech
 
-FROM ${BASE_REGISTRY}/chainguard/teamraft.com/static:latest@sha256:7089304686c68ae69f5c02a49b711e375abd1e5a7ccb0d211091fce93c48daf6
+FROM ${BASE_REGISTRY}/chainguard/teamraft.com/static:latest@sha256:ac1f3b1e55e43773489e5000694edc3db5b2e7256b4dcaf7a31d7aa3ce28d955
 
 COPY --chown=trino:trino --exclude=bin/darwin-* --exclude=bin/linux-* trino-server /usr/lib/trino
 
